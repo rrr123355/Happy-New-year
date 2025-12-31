@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy New Year 2026 | Grand Surprise</title>
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="2026 का सबसे स्पेशल सरप्राइज! 🎁" />
+<meta property="og:description" content="आपके लिए एक जादुई गिफ्ट... जल्दी खोलो!" />
+<meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/3656/3656877.png" />
+
+<!-- Google Fonts (Best Styles) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Great+Vibes&family=Orbitron:wght@700;900&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    /* =========================================
+       1. CORE THEME & COLORS
+       ========================================= */
+    :root {
+        --neon-cyan: #00f2ff;
+        --neon-pink: #ff0055;
+        --gold: #FFD700;
+        --bg-dark: #020205;
+        --glass-panel: rgba(255, 255, 255, 0.08);
+        --border-light: rgba(255, 255, 255, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+        background-color: var(--bg-dark);
+        font-family: 'Baloo 2', cursive;
+        color: white;
+        overflow-x: hidden;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    /* Animated Background */
+    #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+    /* =========================================
+       2. ENTRY GATE (LOCK SCREEN)
+       ========================================= */
+    #lock-screen {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: #000; z-index: 9999;
+        display: flex; flex-direction: column;
+        justify-content: center; align-items: center;
+        transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .tap-icon {
+        font-size: 5rem; animation: heartbeat 1.5s infinite;
+        filter: drop-shadow(0 0 20px var(--neon-pink));
+        cursor: pointer; margin-bottom: 20px;
+    }
+
+    .unlock-txt {
+        font-family: 'Orbitron'; color: var(--neon-cyan);
+        letter-spacing: 2px; font-size: 1.2rem;
+        animation: blink 2s infinite;
+    }
+
+    /* =========================================
+       3. MAIN CONTENT (LONG SCROLL)
+       ========================================= */
+    #main-wrapper {
+        display: none; opacity: 0;
+        transition: opacity 1.5s ease;
+        padding-bottom: 180px; /* Space for Footer */
+        width: 100%;
+        overflow-y: auto;
+    }
+
+    /* Header */
+    .header-box { text-align: center; margin-top: 40px; margin-bottom: 20px; position: relative; }
+    
+    .top-badge {
+        display: inline-block; padding: 5px 15px;
+        border: 1px solid var(--gold); border-radius: 20px;
+        color: var(--gold); font-size: 0.8rem; text-transform: uppercase;
+        margin-bottom: 10px; background: rgba(0,0,0,0.5);
+    }
+
+    #sender-name {
+        font-family: 'Great Vibes', cursive;
+        font-size: 4rem; line-height: 1.1;
+        background: linear-gradient(to right, #FFD700, #ffaa00, #FFD700);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+        animation: float 3s ease-in-out infinite;
+        padding: 0 10px;
+    }
+
+    /* Countdown Timer */
+    .timer-row {
+        display: flex; justify-content: center; gap: 8px;
+        margin: 20px auto; width: 95%; max-width: 400px;
+    }
+    .t-box {
+        background: rgba(255,255,255,0.05); border: 1px solid var(--neon-cyan);
+        padding: 8px; border-radius: 10px; min-width: 65px; text-align: center;
+        backdrop-filter: blur(5px);
+    }
+    .t-num { font-family: 'Orbitron'; font-size: 1.4rem; color: white; font-weight: bold; }
+    .t-lbl { font-size: 0.7rem; color: #aaa; text-transform: uppercase; }
+
+    /* 3D Year */
+    .hero-year {
+        font-family: 'Orbitron'; font-size: 5.5rem; font-weight: 900;
+        text-align: center; color: transparent;
+        -webkit-text-stroke: 2px rgba(255,255,255,0.8);
+        text-shadow: 0 0 30px var(--neon-pink);
+        margin: 10px 0; letter-spacing: -2px;
+    }
+    .hero-year span { color: var(--gold); -webkit-text-stroke: 0px; text-shadow: 0 0 30px var(--gold); }
+
+    /* --- CARDS DESIGN --- */
+    .glass-card {
+        width: 90%; max-width: 500px;
+        margin: 30px auto;
+        background: var(--glass-panel);
+        border: 1px solid var(--border-light);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        position: relative;
+        overflow: hidden;
+        transform: translateY(30px);
+        opacity: 0;
+        animation: slideUp 0.8s forwards;
+    }
+
+    /* Card Images */
+    .card-media {
+        width: 100%; border-radius: 15px; margin-bottom: 15px;
+        border: 1px solid #333; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .card-title {
+        color: var(--gold); font-size: 1.6rem; margin-bottom: 10px;
+        font-family: 'Great Vibes'; font-weight: normal;
+    }
+
+    .card-body {
+        font-size: 1.1rem; line-height: 1.7; color: #e0e0e0;
+    }
+    .highlight { color: var(--neon-cyan); font-weight: bold; }
+
+    /* --- MYSTERY GIFT BOX --- */
+    .gift-container { cursor: pointer; perspective: 1000px; }
+    .gift-box {
+        font-size: 5rem; transition: transform 0.5s;
+        animation: bounce 2s infinite;
+    }
+    .hidden-msg { display: none; margin-top: 15px; color: var(--neon-pink); font-weight: bold; }
+
+    /* --- FORTUNE GAME --- */
+    .spin-btn {
+        background: linear-gradient(45deg, var(--neon-pink), #ff5e00);
+        color: white; border: none; padding: 12px 30px;
+        border-radius: 50px; font-weight: bold; font-size: 1rem;
+        margin-top: 15px; cursor: pointer;
+        box-shadow: 0 0 20px var(--neon-pink);
+        transition: transform 0.2s;
+    }
+    .spin-btn:active { transform: scale(0.95); }
+    #fortune-text {
+        min-height: 50px; display: flex; align-items: center; justify-content: center;
+        font-size: 1.2rem; margin-top: 10px; color: var(--gold); text-shadow: 0 0 5px #000;
+    }
+
+    /* =========================================
+       4. FOOTER (FIXED)
+       ========================================= */
+    .control-panel {
+        position: fixed; bottom: 0; left: 0; width: 100%;
+        background: rgba(15, 15, 15, 0.95);
+        border-top: 2px solid var(--neon-cyan);
+        padding: 15px;
+        z-index: 500;
+        border-top-left-radius: 25px; border-top-right-radius: 25px;
+        box-shadow: 0 -10px 50px rgba(0,0,0,0.8);
+    }
+
+    .name-input-group {
+        display: flex; gap: 10px; justify-content: center;
+        width: 100%; max-width: 500px; margin: 0 auto;
+    }
+
+    #userInput {
+        flex: 1; padding: 12px 20px;
+        border-radius: 50px; border: 1px solid #555;
+        background: #222; color: white; font-size: 16px; outline: none;
+        transition: 0.3s;
+    }
+    #userInput:focus { border-color: var(--neon-cyan); }
+
+    .magic-btn {
+        background: linear-gradient(90deg, #FFD700, #ff8c00);
+        color: black; border: none; padding: 12px 25px;
+        border-radius: 50px; font-weight: bold; white-space: nowrap;
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    .share-btn {
+        display: none; width: 100%; max-width: 500px; margin: 0 auto;
+        background: #25D366; color: white; padding: 14px;
+        border-radius: 50px; text-align: center; font-weight: bold;
+        text-decoration: none; font-size: 1.1rem;
+        box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+        animation: pulse 1.5s infinite;
+    }
+
+    .credit-footer {
+        text-align: center; font-size: 0.7rem; color: #666; margin-top: 12px;
+        text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* =========================================
+       5. ANIMATIONS
+       ========================================= */
+    @keyframes heartbeat { 0% {transform: scale(1);} 25% {transform: scale(1.1);} 40% {transform: scale(1);} 60% {transform: scale(1.1);} 100% {transform: scale(1);} }
+    @keyframes blink { 0%, 100% {opacity: 1;} 50% {opacity: 0.5;} }
+    @keyframes float { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-8px);} }
+    @keyframes slideUp { from {opacity: 0; transform: translateY(40px);} to {opacity: 1; transform: translateY(0);} }
+    @keyframes bounce { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);} }
+
+</style>
+</head>
+<body>
+
+<!-- AUDIO (Autoplay Logic in JS) -->
+<audio id="music" loop>
+    <source src="https://od.lk/s/NTRfMzk3MDg5MDNf/Krishna%20Flute%20Theme%20%20Iftekharul%20x%20Stereo%20India%20-%20Stereo%20India.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CANVAS (Fireworks) -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- SCREEN 1: LOCK -->
+<div id="lock-screen" onclick="unlockSite()">
+    <div class="tap-icon">🎁</div>
+    <div class="unlock-txt">Tap to Open Gift</div>
+    <div style="margin-top:20px; color:#555; font-size:0.8rem;">(Turn Volume Up 🔊)</div>
+</div>
+
+<!-- SCREEN 2: MAIN CONTENT -->
+<div id="main-wrapper">
+    
+    <!-- CHANGE 1: Top Right Developer Name -->
+    <div style="position:fixed; top:10px; right:10px; z-index:100; font-size:0.7rem; color:#444;">
+        Dev: Aisha
+    </div>
+
+    <!-- Header -->
+    <div class="header-box">
+        <div class="top-badge">✨ Special Wish For You ✨</div>
+        <div style="color:#bbb; font-size:0.9rem; letter-spacing:1px; margin:5px 0;">Sending Love From</div>
+        <div id="sender-name">Aisha</div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="timer-row">
+        <div class="t-box"><div class="t-num" id="d">00</div><div class="t-lbl">Days</div></div>
+        <div class="t-box"><div class="t-num" id="h">00</div><div class="t-lbl">Hrs</div></div>
+        <div class="t-box"><div class="t-num" id="m">00</div><div class="t-lbl">Min</div></div>
+        <div class="t-box"><div class="t-num" id="s">00</div><div class="t-lbl">Sec</div></div>
+    </div>
+
+    <div class="hero-year">20<span>26</span></div>
+
+    <!-- CONTENT CARD 1: WELCOME -->
+    <div class="glass-card" style="animation-delay: 0.1s;">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgOkUV4x9RqG4nSa6cH3Wh9O7XmecfzHP5dk94PddwFCsMApxeUVaRpi5GpuK4O604w9U1gEknamZtjc0oKC9mKFeVl_UxVSaAMczpZvEmtsXvYt0SJAMUHaaUX4hyphenhyphen8VlaPS-nE3LNoyJQ14HXiGqFx6y5zF0CUFrK0XcZergs830Ebz1FUxfqE_ObqP8Av/s480/1000126701.gif" class="card-media" alt="Celebration">
+        <div class="card-title">Welcome 2026</div>
+        <div class="card-body">
+            "सूरज की तरह चमकती रहे आपकी जिंदगी,<br>
+            और सितारों की तरह झिलमिलाये आपका आंगन!<br>
+            इन्हीं दुआओं के साथ,<br>
+            <span class="highlight">आपको नये साल की ढ़ेर सारी बधाईयां!</span>" ❤️
+        </div>
+    </div>
+
+    <!-- CONTENT CARD 2: MYSTERY GIFT (Interactive) -->
+    <div class="glass-card" style="border-color: var(--gold); animation-delay: 0.2s;">
+        <div class="card-title">🎁 Mystery Gift</div>
+        <div class="gift-container" onclick="openGift(this)">
+            <div class="gift-box">📦</div>
+            <div class="hidden-msg" id="gift-content">
+                Is saal aapko dher saara Paisa,<br>Pyar aur Success mile!<br>
+                ✨ Happy New Year! ✨
+            </div>
+            <div style="font-size:0.8rem; color:#aaa; margin-top:5px;" id="tap-hint">(Tap box to open)</div>
+        </div>
+    </div>
+
+    <!-- CONTENT CARD 3: FUNNY DOST (Friends) -->
+    <div class="glass-card" style="animation-delay: 0.3s;">
+        <div class="card-title">Yaaron Ke Liye... 🍻</div>
+        <div class="card-body">
+            "Naya saal aayega, purana jayega,<br>
+            Par tera buddy wahi purani harkatein dohrayega! 😂"<br><br>
+            <span style="color:#aaa; font-size:0.9rem;">(🎉🥳)</span>
+        </div>
+    </div>
+
+    <!-- CONTENT CARD 4: MOTIVATION (Success) -->
+    <div class="glass-card" style="border-color: var(--neon-cyan); animation-delay: 0.4s;">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj027modJu9D76Uta5WK-YLKbgje1BDXBTSgmEKNN2QoTNq_fc4h4TLIg-gsRWiYE0P7k42snwHszq_OhjheHUhUZ3lkTG8jndFF_tQ1q-7wdYmZsGHjdCwYqckoVl_PQUbapmvkd_uk3CT9WiQdE2q8UeagedyGWifFs_sw4k_lwsmB5F9HrlEKBYI0F_R/s480/1000126702.gif" class="card-media" alt="Fireworks">
+        <div class="card-title">Dream Big! 🚀</div>
+        <div class="card-body">
+            "Manzil unhi ko milti hai,<br>
+            Jinke sapno mein jaan hoti hai!<br>
+            2026 mein macha do dhoom,<br>
+            Kyunki puri duniya tumhari hai!"
+        </div>
+    </div>
+
+    <!-- CONTENT CARD 5: FORTUNE GAME -->
+    <div class="glass-card" style="animation-delay: 0.5s;">
+        <div class="card-title">🔮 Your 2026 Luck</div>
+        <div class="card-body">
+            Apni kismat check karo! Niche button dabao:
+            <div id="fortune-text">❓❓❓</div>
+            <button class="spin-btn" onclick="spinFortune()">CHECK NOW</button>
+        </div>
+    </div>
+
+    <!-- CONTENT CARD 6: FINAL WISH -->
+    <div class="glass-card" style="margin-bottom: 20px; animation-delay: 0.6s;">
+        <div class="card-body">
+            Share this magic link with your Friends & Family.<br>
+            Niche apna naam likhkar jadoo dekho! 👇
+        </div>
+    </div>
+
+    <div style="height: 50px;"></div> <!-- Spacer -->
+</div>
+
+<!-- FOOTER -->
+<div class="control-panel">
+    
+    <!-- Input Mode -->
+    <div class="name-input-group" id="inputSection">
+        <input type="text" id="userInput" placeholder="Enter Your Name..." maxlength="20">
+        <button class="magic-btn" onclick="createMagic()">Magic ✨</button>
+    </div>
+
+    <!-- Share Mode -->
+    <a href="#" class="share-btn" id="shareSection" onclick="shareWhatsapp()">
+        📲 Share on WhatsApp
+    </a>
+
+    <!-- CHANGE 2: Footer Credit Name -->
+    <div class="credit-footer">
+        Develop & Design by <span style="color:var(--neon-cyan);">Aisha</span>
+    </div>
+</div>
+
+<script>
+    /* ===========================================
+       JAVASCRIPT LOGIC
+       =========================================== */
+    
+    // 1. URL & NAME HANDLING
+    const params = new URLSearchParams(window.location.search);
+    let myName = params.get('n');
+
+    if(myName) {
+        myName = myName.replace(/-/g, " ");
+        document.getElementById('sender-name').innerText = myName;
+        document.title = "Happy New Year from " + myName;
+    } else {
+        // CHANGE 3: Default JS fallback name
+        document.getElementById('sender-name').innerText = "Aisha";
+    }
+
+    // 2. UNLOCK SITE
+    function unlockSite() {
+        const lock = document.getElementById('lock-screen');
+        const main = document.getElementById('main-wrapper');
+        const audio = document.getElementById('music');
+
+        lock.style.transform = "translateY(-100%)";
+        
+        setTimeout(() => {
+            lock.style.display = 'none';
+            main.style.display = 'block';
+            
+            // Trigger Entrance Animations
+            setTimeout(() => {
+                main.style.opacity = '1';
+                initFireworks(); // Start Canvas
+            }, 100);
+
+            // Play Audio
+            audio.play().catch(e => console.log("Audio required interaction"));
+
+        }, 500);
+    }
+
+    // 3. GENERATE LINK
+    function createMagic() {
+        let val = document.getElementById('userInput').value.trim();
+        if(!val) { alert("Please enter your name!"); return; }
+
+        myName = val;
+        document.getElementById('sender-name').innerText = myName;
+
+        // Switch UI
+        document.getElementById('inputSection').style.display = 'none';
+        document.getElementById('shareSection').style.display = 'block';
+
+        // Update URL
+        let newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?n=' + val.replace(/ /g, "-");
+        window.history.pushState({path:newUrl},'',newUrl);
+
+        // Scroll Top
+        window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // 4. WHATSAPP SHARE
+    function shareWhatsapp() {
+        let msg = `🔥 *${myName}* ne aapke liye *2026* ka ek Special Surprise bheja hai! 🎁\n\nIsme aapka *Fortune* aur *Mystery Gift* bhi hai! 😱👇\n`;
+        let url = window.location.href;
+        window.location.href = "whatsapp://send?text=" + encodeURIComponent(msg + url);
+    }
+
+    // 5. MYSTERY GIFT LOGIC
+    function openGift(element) {
+        const box = element.querySelector('.gift-box');
+        const msg = document.getElementById('gift-content');
+        const hint = document.getElementById('tap-hint');
+
+        box.innerText = "🎊";
+        box.style.animation = "none";
+        box.style.transform = "scale(1.2)";
+        msg.style.display = "block";
+        hint.style.display = "none";
+    }
+
+    // 6. FORTUNE GAME LOGIC
+    const fortunes = [
+        "Is saal Bhot Sara Paisa Milega! 💰",
+        "Aapke Shadi pakka 😂😅! ❤️",
+        "Exam/Job mein Top karoge! 🚀",
+        "bhot sara sucsess pkka hai is saal! ✈️",
+        "Koi purana dost wapis aayega! 🤝",
+        "Bhot saari khushiyan milengi! 😊"
+    ];
+    function spinFortune() {
+        const txt = document.getElementById('fortune-text');
+        let speed = 50;
+        let counter = 0;
+        
+        // Random Shuffle Effect
+        let shuffler = setInterval(() => {
+            txt.innerText = fortunes[Math.floor(Math.random() * fortunes.length)];
+            txt.style.color = "#fff";
+            counter++;
+            if(counter > 15) {
+                clearInterval(shuffler);
+                // Final Result
+                let finalRes = fortunes[Math.floor(Math.random() * fortunes.length)];
+                txt.innerText = finalRes;
+                txt.style.color = "#FFD700";
+                txt.style.transform = "scale(1.2)";
+                txt.style.transition = "0.3s";
+            }
+        }, speed);
+    }
+
+    // 7. COUNTDOWN TIMER
+    function timer() {
+        const dest = new Date("Jan 1, 2026 00:00:00").getTime();
+        const now = new Date().getTime();
+        const diff = dest - now;
+
+        if (diff > 0) {
+            document.getElementById("d").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("h").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("m").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("s").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+        } else {
+            // Welcome Mode
+            document.querySelector('.timer-row').innerHTML = "<h2 style='color:#00f2ff; text-align:center;'>Welcome 2026!</h2>";
+        }
+    }
+    setInterval(timer, 1000);
+    timer();
+
+    // 8. CANVAS ANIMATION (Particles)
+    function initFireworks() {
+        const cvs = document.getElementById('bg-canvas');
+        const ctx = cvs.getContext('2d');
+        cvs.width = window.innerWidth;
+        cvs.height = window.innerHeight;
+
+        let particles = [];
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * cvs.width;
+                this.y = Math.random() * cvs.height;
+                this.size = Math.random() * 2;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if(this.x > cvs.width || this.x < 0) this.speedX *= -1;
+                if(this.y > cvs.height || this.y < 0) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+                ctx.fill();
+            }
+        }
+
+        for(let i=0; i<80; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    }
+
+</script>
+
+</body>
+</html>
