@@ -9,9 +9,12 @@
 <meta property="og:description" content="आपके लिए एक जादुई गिफ्ट... जल्दी खोलो!" />
 <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/3656/3656877.png" />
 
-<!-- Google Fonts (Best Styles) -->
+<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Great+Vibes&family=Orbitron:wght@700;900&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for Original Social Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
 <style>
     /* =========================================
@@ -69,7 +72,7 @@
     #main-wrapper {
         display: none; opacity: 0;
         transition: opacity 1.5s ease;
-        padding-bottom: 180px; /* Space for Footer */
+        padding-bottom: 220px; /* Space for Footer */
         width: 100%;
         overflow-y: auto;
     }
@@ -136,7 +139,6 @@
         animation: slideUp 0.8s forwards;
     }
 
-    /* Card Images */
     .card-media {
         width: 100%; border-radius: 15px; margin-bottom: 15px;
         border: 1px solid #333; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
@@ -176,16 +178,16 @@
     }
 
     /* =========================================
-       4. FOOTER (FIXED)
+       4. FOOTER & MULTI-SHARE BUTTONS
        ========================================= */
     .control-panel {
         position: fixed; bottom: 0; left: 0; width: 100%;
-        background: rgba(15, 15, 15, 0.95);
+        background: rgba(15, 15, 15, 0.98);
         border-top: 2px solid var(--neon-cyan);
         padding: 15px;
-        z-index: 500;
+        z-index: 1000;
         border-top-left-radius: 25px; border-top-right-radius: 25px;
-        box-shadow: 0 -10px 50px rgba(0,0,0,0.8);
+        box-shadow: 0 -10px 50px rgba(0,0,0,0.9);
     }
 
     .name-input-group {
@@ -197,34 +199,63 @@
         flex: 1; padding: 12px 20px;
         border-radius: 50px; border: 1px solid #555;
         background: #222; color: white; font-size: 16px; outline: none;
-        transition: 0.3s;
     }
-    #userInput:focus { border-color: var(--neon-cyan); }
 
     .magic-btn {
         background: linear-gradient(90deg, #FFD700, #ff8c00);
         color: black; border: none; padding: 12px 25px;
-        border-radius: 50px; font-weight: bold; white-space: nowrap;
-        box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        border-radius: 50px; font-weight: bold; cursor: pointer;
     }
 
-    .share-btn {
-        display: none; width: 100%; max-width: 500px; margin: 0 auto;
-        background: #25D366; color: white; padding: 14px;
-        border-radius: 50px; text-align: center; font-weight: bold;
-        text-decoration: none; font-size: 1.1rem;
-        box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
-        animation: pulse 1.5s infinite;
+    /* Share Grid System */
+    .share-container {
+        display: none; /* Hidden by default */
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
     }
+
+    .share-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: white;
+        font-size: 0.7rem;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .share-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 5px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Brand Colors */
+    .wa-bg { background: #25D366; } /* WhatsApp */
+    .tg-bg { background: #0088cc; } /* Telegram */
+    .fb-bg { background: #1877F2; } /* Facebook */
+    .ig-bg { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); } /* Instagram/Copy */
+    .more-bg { background: #607d8b; } /* More share */
+
+    .share-item:active { transform: scale(0.9); }
 
     .credit-footer {
-        text-align: center; font-size: 0.7rem; color: #666; margin-top: 12px;
+        text-align: center; font-size: 0.7rem; color: #666; margin-top: 15px;
         text-transform: uppercase; letter-spacing: 1px;
     }
 
-    /* =========================================
-       5. ANIMATIONS
-       ========================================= */
+    /* Animations */
     @keyframes heartbeat { 0% {transform: scale(1);} 25% {transform: scale(1.1);} 40% {transform: scale(1);} 60% {transform: scale(1.1);} 100% {transform: scale(1);} }
     @keyframes blink { 0%, 100% {opacity: 1;} 50% {opacity: 0.5;} }
     @keyframes float { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-8px);} }
@@ -235,37 +266,27 @@
 </head>
 <body>
 
-<!-- AUDIO (Autoplay Logic in JS) -->
 <audio id="music" loop>
     <source src="https://od.lk/s/NTRfMzk3MDg5MDNf/Krishna%20Flute%20Theme%20%20Iftekharul%20x%20Stereo%20India%20-%20Stereo%20India.mp3" type="audio/mpeg">
 </audio>
 
-<!-- CANVAS (Fireworks) -->
 <canvas id="bg-canvas"></canvas>
 
-<!-- SCREEN 1: LOCK -->
 <div id="lock-screen" onclick="unlockSite()">
     <div class="tap-icon">🎁</div>
     <div class="unlock-txt">Tap to Open Gift</div>
     <div style="margin-top:20px; color:#555; font-size:0.8rem;">(Turn Volume Up 🔊)</div>
 </div>
 
-<!-- SCREEN 2: MAIN CONTENT -->
 <div id="main-wrapper">
-    
-    <!-- CHANGE 1: Top Right Developer Name -->
-    <div style="position:fixed; top:10px; right:10px; z-index:100; font-size:0.7rem; color:#444;">
-        Dev: Aisha
-    </div>
+    <div style="position:fixed; top:10px; right:10px; z-index:100; font-size:0.7rem; color:#444;">Dev: Aisha</div>
 
-    <!-- Header -->
     <div class="header-box">
         <div class="top-badge">✨ Special Wish For You ✨</div>
         <div style="color:#bbb; font-size:0.9rem; letter-spacing:1px; margin:5px 0;">Sending Love From</div>
         <div id="sender-name">Aisha</div>
     </div>
 
-    <!-- Countdown -->
     <div class="timer-row">
         <div class="t-box"><div class="t-num" id="d">00</div><div class="t-lbl">Days</div></div>
         <div class="t-box"><div class="t-num" id="h">00</div><div class="t-lbl">Hrs</div></div>
@@ -275,7 +296,6 @@
 
     <div class="hero-year">20<span>26</span></div>
 
-    <!-- CONTENT CARD 1: WELCOME -->
     <div class="glass-card" style="animation-delay: 0.1s;">
         <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgOkUV4x9RqG4nSa6cH3Wh9O7XmecfzHP5dk94PddwFCsMApxeUVaRpi5GpuK4O604w9U1gEknamZtjc0oKC9mKFeVl_UxVSaAMczpZvEmtsXvYt0SJAMUHaaUX4hyphenhyphen8VlaPS-nE3LNoyJQ14HXiGqFx6y5zF0CUFrK0XcZergs830Ebz1FUxfqE_ObqP8Av/s480/1000126701.gif" class="card-media" alt="Celebration">
         <div class="card-title">Welcome 2026</div>
@@ -287,7 +307,6 @@
         </div>
     </div>
 
-    <!-- CONTENT CARD 2: MYSTERY GIFT (Interactive) -->
     <div class="glass-card" style="border-color: var(--gold); animation-delay: 0.2s;">
         <div class="card-title">🎁 Mystery Gift</div>
         <div class="gift-container" onclick="openGift(this)">
@@ -300,7 +319,6 @@
         </div>
     </div>
 
-    <!-- CONTENT CARD 3: FUNNY DOST (Friends) -->
     <div class="glass-card" style="animation-delay: 0.3s;">
         <div class="card-title">Yaaron Ke Liye... 🍻</div>
         <div class="card-body">
@@ -310,7 +328,6 @@
         </div>
     </div>
 
-    <!-- CONTENT CARD 4: MOTIVATION (Success) -->
     <div class="glass-card" style="border-color: var(--neon-cyan); animation-delay: 0.4s;">
         <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj027modJu9D76Uta5WK-YLKbgje1BDXBTSgmEKNN2QoTNq_fc4h4TLIg-gsRWiYE0P7k42snwHszq_OhjheHUhUZ3lkTG8jndFF_tQ1q-7wdYmZsGHjdCwYqckoVl_PQUbapmvkd_uk3CT9WiQdE2q8UeagedyGWifFs_sw4k_lwsmB5F9HrlEKBYI0F_R/s480/1000126702.gif" class="card-media" alt="Fireworks">
         <div class="card-title">Dream Big! 🚀</div>
@@ -322,7 +339,6 @@
         </div>
     </div>
 
-    <!-- CONTENT CARD 5: FORTUNE GAME -->
     <div class="glass-card" style="animation-delay: 0.5s;">
         <div class="card-title">🔮 Your 2026 Luck</div>
         <div class="card-body">
@@ -332,7 +348,6 @@
         </div>
     </div>
 
-    <!-- CONTENT CARD 6: FINAL WISH -->
     <div class="glass-card" style="margin-bottom: 20px; animation-delay: 0.6s;">
         <div class="card-body">
             Share this magic link with your Friends & Family.<br>
@@ -340,35 +355,48 @@
         </div>
     </div>
 
-    <div style="height: 50px;"></div> <!-- Spacer -->
+    <div style="height: 50px;"></div>
 </div>
 
 <!-- FOOTER -->
 <div class="control-panel">
     
-    <!-- Input Mode -->
+    <!-- Input Section -->
     <div class="name-input-group" id="inputSection">
         <input type="text" id="userInput" placeholder="Enter Your Name..." maxlength="20">
         <button class="magic-btn" onclick="createMagic()">Magic ✨</button>
     </div>
 
-    <!-- Share Mode -->
-    <a href="#" class="share-btn" id="shareSection" onclick="shareWhatsapp()">
-        📲 Share on WhatsApp
-    </a>
+    <!-- Multi-Share Section -->
+    <div class="share-container" id="shareSection">
+        <!-- WhatsApp -->
+        <a href="javascript:void(0)" class="share-item" onclick="socialShare('wa')">
+            <div class="share-icon wa-bg"><i class="fab fa-whatsapp"></i></div>
+            <span>WhatsApp</span>
+        </a>
+        <!-- Telegram -->
+        <a href="javascript:void(0)" class="share-item" onclick="socialShare('tg')">
+            <div class="share-icon tg-bg"><i class="fab fa-telegram-plane"></i></div>
+            <span>Telegram</span>
+        </a>
+        <!-- Facebook -->
+        <a href="javascript:void(0)" class="share-item" onclick="socialShare('fb')">
+            <div class="share-icon fb-bg"><i class="fab fa-facebook-f"></i></div>
+            <span>Facebook</span>
+        </a>
+        <!-- More/Copy -->
+        <a href="javascript:void(0)" class="share-item" onclick="socialShare('more')">
+            <div class="share-icon more-bg"><i class="fas fa-share-alt"></i></div>
+            <span>More</span>
+        </a>
+    </div>
 
-    <!-- CHANGE 2: Footer Credit Name -->
     <div class="credit-footer">
         Develop & Design by <span style="color:var(--neon-cyan);">Aisha</span>
     </div>
 </div>
 
 <script>
-    /* ===========================================
-       JAVASCRIPT LOGIC
-       =========================================== */
-    
-    // 1. URL & NAME HANDLING
     const params = new URLSearchParams(window.location.search);
     let myName = params.get('n');
 
@@ -377,133 +405,105 @@
         document.getElementById('sender-name').innerText = myName;
         document.title = "Happy New Year from " + myName;
     } else {
-        // CHANGE 3: Default JS fallback name
         document.getElementById('sender-name').innerText = "Aisha";
     }
 
-    // 2. UNLOCK SITE
     function unlockSite() {
         const lock = document.getElementById('lock-screen');
         const main = document.getElementById('main-wrapper');
         const audio = document.getElementById('music');
-
         lock.style.transform = "translateY(-100%)";
-        
         setTimeout(() => {
             lock.style.display = 'none';
             main.style.display = 'block';
-            
-            // Trigger Entrance Animations
-            setTimeout(() => {
-                main.style.opacity = '1';
-                initFireworks(); // Start Canvas
-            }, 100);
-
-            // Play Audio
+            setTimeout(() => { main.style.opacity = '1'; initFireworks(); }, 100);
             audio.play().catch(e => console.log("Audio required interaction"));
-
         }, 500);
     }
 
-    // 3. GENERATE LINK
     function createMagic() {
         let val = document.getElementById('userInput').value.trim();
         if(!val) { alert("Please enter your name!"); return; }
-
         myName = val;
         document.getElementById('sender-name').innerText = myName;
-
-        // Switch UI
         document.getElementById('inputSection').style.display = 'none';
-        document.getElementById('shareSection').style.display = 'block';
-
-        // Update URL
+        document.getElementById('shareSection').style.display = 'grid';
         let newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?n=' + val.replace(/ /g, "-");
         window.history.pushState({path:newUrl},'',newUrl);
-
-        // Scroll Top
         window.scrollTo({top:0, behavior:'smooth'});
     }
 
-    // 4. WHATSAPP SHARE
-    function shareWhatsapp() {
+    // MULTI-SOCIAL SHARE FUNCTION
+    function socialShare(platform) {
         let msg = `🔥 *${myName}* ne aapke liye *2026* ka ek Special Surprise bheja hai! 🎁\n\nIsme aapka *Fortune* aur *Mystery Gift* bhi hai! 😱👇\n`;
         let url = window.location.href;
-        window.location.href = "whatsapp://send?text=" + encodeURIComponent(msg + url);
+        let fullText = msg + url;
+
+        if (platform === 'wa') {
+            window.location.href = "whatsapp://send?text=" + encodeURIComponent(fullText);
+        } else if (platform === 'tg') {
+            window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(msg)}`, '_blank');
+        } else if (platform === 'fb') {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+        } else if (platform === 'more') {
+            if (navigator.share) {
+                navigator.share({ title: 'Happy New Year 2026', text: msg, url: url });
+            } else {
+                navigator.clipboard.writeText(fullText);
+                alert("Link Copied to Clipboard!");
+            }
+        }
     }
 
-    // 5. MYSTERY GIFT LOGIC
     function openGift(element) {
-        const box = element.querySelector('.gift-box');
-        const msg = document.getElementById('gift-content');
-        const hint = document.getElementById('tap-hint');
-
-        box.innerText = "🎊";
-        box.style.animation = "none";
-        box.style.transform = "scale(1.2)";
-        msg.style.display = "block";
-        hint.style.display = "none";
+        element.querySelector('.gift-box').innerText = "🎊";
+        document.getElementById('gift-content').style.display = "block";
+        document.getElementById('tap-hint').style.display = "none";
     }
 
-    // 6. FORTUNE GAME LOGIC
     const fortunes = [
         "Is saal Bhot Sara Paisa Milega! 💰",
-        "Aapke Shadi pakka 😂😅! ❤️",
+        "Aapki Shadi pakka 😂😅! ❤️",
         "Exam/Job mein Top karoge! 🚀",
-        "bhot sara sucsess pkka hai is saal! ✈️",
+        "Bhot sara success pkka hai! ✈️",
         "Koi purana dost wapis aayega! 🤝",
         "Bhot saari khushiyan milengi! 😊"
     ];
     function spinFortune() {
         const txt = document.getElementById('fortune-text');
-        let speed = 50;
         let counter = 0;
-        
-        // Random Shuffle Effect
         let shuffler = setInterval(() => {
             txt.innerText = fortunes[Math.floor(Math.random() * fortunes.length)];
-            txt.style.color = "#fff";
             counter++;
             if(counter > 15) {
                 clearInterval(shuffler);
-                // Final Result
-                let finalRes = fortunes[Math.floor(Math.random() * fortunes.length)];
-                txt.innerText = finalRes;
+                txt.innerText = fortunes[Math.floor(Math.random() * fortunes.length)];
                 txt.style.color = "#FFD700";
                 txt.style.transform = "scale(1.2)";
-                txt.style.transition = "0.3s";
             }
-        }, speed);
+        }, 50);
     }
 
-    // 7. COUNTDOWN TIMER
     function timer() {
         const dest = new Date("Jan 1, 2026 00:00:00").getTime();
         const now = new Date().getTime();
         const diff = dest - now;
-
         if (diff > 0) {
             document.getElementById("d").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
             document.getElementById("h").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             document.getElementById("m").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
             document.getElementById("s").innerText = Math.floor((diff % (1000 * 60)) / 1000);
         } else {
-            // Welcome Mode
-            document.querySelector('.timer-row').innerHTML = "<h2 style='color:#00f2ff; text-align:center;'>Welcome 2026!</h2>";
+            document.querySelector('.timer-row').innerHTML = "<h2 style='color:#00f2ff;'>Welcome 2026!</h2>";
         }
     }
-    setInterval(timer, 1000);
-    timer();
+    setInterval(timer, 1000); timer();
 
-    // 8. CANVAS ANIMATION (Particles)
     function initFireworks() {
         const cvs = document.getElementById('bg-canvas');
         const ctx = cvs.getContext('2d');
-        cvs.width = window.innerWidth;
-        cvs.height = window.innerHeight;
-
+        cvs.width = window.innerWidth; cvs.height = window.innerHeight;
         let particles = [];
-        
         class Particle {
             constructor() {
                 this.x = Math.random() * cvs.width;
@@ -513,22 +513,10 @@
                 this.speedY = Math.random() * 1 - 0.5;
                 this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
             }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if(this.x > cvs.width || this.x < 0) this.speedX *= -1;
-                if(this.y > cvs.height || this.y < 0) this.speedY *= -1;
-            }
-            draw() {
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
-                ctx.fill();
-            }
+            update() { this.x += this.speedX; this.y += this.speedY; }
+            draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fill(); }
         }
-
         for(let i=0; i<80; i++) particles.push(new Particle());
-
         function animate() {
             ctx.clearRect(0, 0, cvs.width, cvs.height);
             particles.forEach(p => { p.update(); p.draw(); });
@@ -536,8 +524,6 @@
         }
         animate();
     }
-
 </script>
-
 </body>
 </html>
